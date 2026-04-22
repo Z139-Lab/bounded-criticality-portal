@@ -1,3 +1,5 @@
+<h2>📊 Key Result</h2>
+<img src="https://raw.githubusercontent.com/Z139-Lab/bounded-criticality-power-grids/main/paper/figures/fig3_ieee300_submission.png" width="100%">
 <!DOCTYPE html>
 <html>
 <head>
@@ -79,36 +81,135 @@ Near-discontinuous transition (Δ ≈ 1.0)<br>
 
 <hr>
 
-<h2>🤖 LLM Multi-Agent Systems</h2>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Bounded Criticality</title>
 
-<div class="card">
-<b>LLM Cascade / Agent Criticality</b><br>
-Study of error propagation and bounded collapse in agent systems<br>
-<a href="https://github.com/Z139-Lab">View Projects</a>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0f14;
+    color: #e6edf3;
+    max-width: 900px;
+    margin: auto;
+}
+
+h1, h2 {
+    color: #58a6ff;
+}
+
+.section {
+    margin: 40px 0;
+}
+
+.card {
+    border: 1px solid #30363d;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+canvas {
+    background: #111;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Bounded Criticality in Complex Systems</h1>
+
+<p>
+A unified framework for understanding critical behavior in power grids
+and AI multi-agent systems.
+</p>
+
+<hr>
+
+<div class="section">
+<h2>🧠 Core Idea</h2>
+
+<p>
+Real-world systems do not exhibit purely divergent criticality.
+Instead, we observe a <b>bounded critical regime</b> —
+a transition region where collapse remains constrained.
+</p>
 </div>
 
-<hr>
+---
 
-<h2>📊 Key Insight</h2>
+<div class="section">
+<h2>📊 Critical Band Evolution</h2>
+
+<canvas id="bandCanvas" width="800" height="200"></canvas>
 
 <p>
-Bounded Criticality provides a unified lens across:
+As system size increases, the critical band narrows,
+approaching a near-discontinuous transition.
 </p>
 
-<ul>
-<li>Power systems</li>
-<li>AI multi-agent systems</li>
-<li>Complex adaptive networks</li>
-</ul>
+</div>
 
-<hr>
+---
 
+<div class="section">
+<h2>⚡ Research Repositories</h2>
+
+<div class="card">
+<b>Main Study (Power Grids)</b><br>
+<a href="https://github.com/Z139-Lab/bounded-criticality-power-grids">Open</a>
+</div>
+
+<div class="card">
+<b>Extreme Case (IEEE-2383)</b><br>
+<a href="https://github.com/Z139-Lab/ieee-2383-critical-edge">Open</a>
+</div>
+
+<div class="card">
+<b>UVP v2 Framework</b><br>
+<a href="https://github.com/Z139-Lab/uvp-v2-framework">Open</a>
+</div>
+
+</div>
+
+---
+
+<div class="section">
 <h2>📄 Author</h2>
+<p>Juan Adam — Independent Research</p>
+</div>
 
-<p>
-Juan Adam<br>
-Independent Research<br>
-</p>
+<script>
+const canvas = document.getElementById("bandCanvas");
+const ctx = canvas.getContext("2d");
+
+let t = 0;
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Simulate narrowing band
+    let width = 150 - t * 0.3;
+
+    ctx.fillStyle = "rgba(100,150,255,0.3)";
+    ctx.fillRect(400 - width/2, 50, width, 100);
+
+    ctx.fillStyle = "#58a6ff";
+    ctx.fillText("Critical Band", 350, 30);
+
+    t += 1;
+    if (width > 5) {
+        requestAnimationFrame(draw);
+    }
+}
+
+draw();
+</script>
 
 </body>
 </html>
